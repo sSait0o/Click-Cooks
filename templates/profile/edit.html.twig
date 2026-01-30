@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon profil{% endblock %}
+
+{% block body %}
+
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white text-center py-4">
+                    <h2 class="h4 mb-0">Modifier mon profil</h2>
+                </div>
+                <div class="card-body py-4">
+                    <!-- Photo de profil -->
+                    <div class="text-center mb-4">
+                        {% if app.user.picture %}
+                            <img src="{{ asset('uploads/profile_pictures/' ~ app.user.picture) }}" 
+                                 alt="Photo de profil" 
+                                 class="rounded-circle img-fluid shadow-sm" 
+                                 style="width: 150px; height: 150px;">
+                        {% else %}
+                            <img src="https://via.placeholder.com/150" 
+                                 alt="Photo de profil par défaut" 
+                                 class="rounded-circle img-fluid shadow-sm" 
+                                 style="width: 150px; height: 150px;">
+                        {% endif %}
+                    </div>
+
+                    <!-- Formulaire -->
+                    {{ form_start(form, { 'attr': { 'enctype': 'multipart/form-data', 'class': 'row g-3' } }) }}
+                        <div class="col-md-6">
+                            {{ form_row(form.username, { 'label': 'Nom d\'utilisateur', 'attr': { 'class': 'form-control' } }) }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form_row(form.email, { 'label': 'Adresse email', 'attr': { 'class': 'form-control' } }) }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form_row(form.picture, { 'label': 'Photo de profil', 'attr': { 'class': 'form-control' } }) }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form_row(form.plainPassword, { 'label': 'Mot de passe', 'attr': { 'class': 'form-control' } }) }}
+                        </div>
+                        <div class="col-12 text-center">
+                            <button class="btn btn-custom btn-lg w-50">Enregistrer</button>
+                        </div>
+                    {{ form_end(form) }}
+
+                    <div class="text-center mt-4">
+                        <a href="{{ path('profile') }}" class="btn btn-outline-danger">Retour</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

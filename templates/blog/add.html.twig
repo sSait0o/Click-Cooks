@@ -1,0 +1,63 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un article{% endblock %}
+
+{% block body %}
+<div class="container mt-5 py-5">
+    <h1 class="mb-4">Ajouter un article</h1>
+    {{ form_start(form, { 'attr': { 'enctype': 'multipart/form-data' } }) }}
+    
+        <div class="mb-3">
+            {{ form_label(form.title, 'Titre de l\'article', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.title, { 'attr': {'class': 'form-control', 'placeholder': 'Entrez le titre de l\'article'} }) }}
+            {{ form_errors(form.title) }}
+        </div>
+        
+        <div class="mb-4">
+            {{ form_label(form.image, 'Image de l\'article', {'label_attr': {'class': 'form-label'}}) }}
+            <div class="image-upload-container">
+                <div id="image-preview-container" style="display: none; max-width: 400px; margin: 0 auto; text-align: center;">
+                    <img id="image-preview" class="image-preview" style="max-width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px; margin: 1rem auto; display: block;">
+                </div>
+                {{ form_widget(form.image, { 
+                    'attr': {
+                        'class': 'form-control d-none',
+                        'accept': 'image/*',
+                        'onchange': 'handleImagePreview(this)'
+                    }
+                }) }}
+                <button type="button" class="btn btn-outline-secondary" onclick="document.getElementById('{{ form.image.vars.id }}').click()">
+                    Ajouter une photo
+                </button>
+            </div>
+            {{ form_errors(form.image) }}
+        </div>
+        
+        <div class="mb-3">
+            {{ form_label(form.content, 'Contenu de l\'article', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.content, { 'attr': {'class': 'form-control', 'rows': 5, 'placeholder': 'Écrivez le contenu ici'} }) }}
+            {{ form_errors(form.content) }}
+        </div>
+
+        <button type="submit" class="btn btn-custom">Publier l'article</button>
+    {{ form_end(form) }}
+</div>
+
+<script>
+function handleImagePreview(input) {
+    const previewContainer = document.getElementById('image-preview-container');
+    const preview = document.getElementById('image-preview');
+    
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            previewContainer.style.display = 'block';
+        }
+        
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+{% endblock %}
